@@ -107,14 +107,25 @@ Incluye tres hallazgos de negocio con recomendaciones basadas en los resultados.
 
 **Archivo:** `m5_consultas_joins.sql`
 
-Contiene cuatro consultas:
+Contiene cinco consultas:
 
 1. **Vista base (INNER JOIN):** integra ventas, clientes, productos y categorías, incorporando ciudad y facturación por venta.
 2. **Clientes sin ventas (LEFT JOIN):** identifica clientes registrados que todavía no realizaron compras.
 3. **Productos sin ventas (LEFT JOIN):** detecta artículos del catálogo sin movimientos comerciales.
-4. **Consolidado por períodos (UNION ALL):** compara la facturación de dos períodos de marzo de 2024.
+4. **Consolidado por períodos (UNION ALL):** compara la facturación de dos períodos de marzo de 2024, considerando su diferente duración.
+5. **Facturación por ciudad y categoría (INNER JOIN y GROUP BY):** analiza la distribución geográfica de los ingresos y la concentración de la facturación por categoría de producto.
 
 Cada consulta incluye su propósito y un hallazgo basado en los resultados obtenidos.
+
+### Mejoras y validaciones del script
+
+- Identificación explícita de la base de datos mediante `USE Ventas_Tech_DB;` y `GO`.
+- Utilización consistente del esquema `dbo`.
+- Estandarización de alias y nomenclatura.
+- Ampliación de los hallazgos desde una perspectiva de negocio.
+- Incorporación del análisis por ciudad y categoría.
+- Ejecución completa de las cinco consultas sin errores.
+- Documentación de las limitaciones y oportunidades de mejora del modelo de datos.
 
 ## Resultados principales de las prácticas SQL
 
@@ -128,17 +139,44 @@ Durante marzo de 2024 se registraron los siguientes resultados, validados median
 | Clientes compradores activos | 5 |
 | Productos con ventas | 6 |
 | Importe promedio por venta registrada | $644,40 |
+| Promedio de ventas registradas por cliente | 2 |
 
 El importe promedio por venta podrá interpretarse como ticket promedio por compra una vez confirmada la equivalencia entre los identificadores de venta y los pedidos únicos.
 
-Adicionalmente, la documentación del Módulo 5 registra:
+### Análisis temporal
 
-- Una facturación de **$3.620** entre el 1 y el 10 de marzo.
-- Una facturación de **$2.824** entre el 11 y el 31 de marzo.
-- Todos los clientes registrados realizaron compras.
-- Todos los productos del catálogo registraron ventas.
+| Indicador | Período 1 | Período 2 |
+| --- | ---: | ---: |
+| Fechas | 1 al 10 de marzo | 11 al 31 de marzo |
+| Cantidad de días | 10 | 21 |
+| Facturación | $3.620 | $2.824 |
+| Participación en la facturación mensual | 56,18% | 43,82% |
+| Facturación promedio diaria | $362,00 | $134,48 |
 
-Los subtotales por período no fueron ejecutados nuevamente durante la Pre-entrega 9.
+La facturación promedio diaria disminuyó un 62,85% entre ambos períodos.
+
+Los subtotales fueron validados nuevamente durante la revisión y corrección del Módulo 5.
+
+### Facturación por ciudad
+
+| Ciudad | Facturación |
+| --- | ---: |
+| Buenos Aires | $2.640 |
+| Tucumán | $2.100 |
+| Rosario | $674 |
+| Córdoba | $520 |
+| Mendoza | $510 |
+| **Total** | **$6.444** |
+
+### Facturación por categoría
+
+| Categoría | Facturación |
+| --- | ---: |
+| Computación | $4.950 |
+| Accesorios | $744 |
+| Almacenamiento | $390 |
+| Audio | $360 |
+| **Total** | **$6.444** |
 
 ### Hallazgos y oportunidades comerciales
 
@@ -146,7 +184,15 @@ Los subtotales por período no fueron ejecutados nuevamente durante la Pre-entre
 
 - **Volumen versus facturación:** el producto 2 registra 13 unidades vendidas, equivalentes al 44,83% de las unidades totales, pero representa solamente el 5,65% de la facturación. Se recomienda evaluar el mix de productos, los márgenes y las oportunidades de venta complementaria.
 
-- **Composición del ticket promedio:** el importe promedio por venta registrada es de $644,40. Se recomienda profundizar el análisis por cliente, producto y compra para identificar oportunidades de mejora.
+- **Composición del ticket promedio:** el importe promedio por venta registrada es de $644,40, con un promedio de dos ventas registradas por cliente. Se recomienda profundizar el análisis por cliente, producto y compra para identificar oportunidades de mejora.
+
+- **Comportamiento temporal:** el primer período concentra el 56,18% de la facturación mensual. Al considerar la diferente duración de los períodos, se observa una disminución del 62,85% en la facturación promedio diaria. Se recomienda profundizar el análisis para identificar los factores asociados a esta disminución.
+
+- **Concentración geográfica:** Buenos Aires y Tucumán representan conjuntamente el 73,56% de la facturación total, con ingresos de $2.640 y $2.100 respectivamente. Se recomienda evaluar oportunidades de diversificación geográfica.
+
+- **Concentración por categoría:** Computación representa el 76,82% de la facturación total ($4.950), siendo la categoría de mayor aporte. Se recomienda monitorear esta concentración y evaluar oportunidades de desarrollo en otras categorías.
+
+- **Actividad comercial:** todos los clientes registrados realizaron compras y todos los productos del catálogo registraron ventas.
 
 Estos resultados corresponden exclusivamente al conjunto de datos de las prácticas SQL. No permiten establecer tendencias históricas, niveles de rentabilidad ni causas de la caída de ventas en la Región Norte.
 
@@ -216,7 +262,11 @@ GO
 5. Abrir y ejecutar `m4_consultas_negocio.sql`.
 6. Revisar los resultados de las consultas de negocio.
 7. Abrir y ejecutar `m5_consultas_joins.sql`.
-8. Revisar los resultados de las consultas con JOINs.
+8. Revisar los resultados de las cinco consultas con JOINs.
+
+El script del Módulo 5 incorpora la selección explícita de la base de datos y la identificación consistente del esquema `dbo`.
+
+La ejecución completa de las cinco consultas del Módulo 5 fue validada sin errores sobre la base de datos existente.
 
 Este es el orden recomendado de trabajo. No se ha validado una instalación completa de la base de datos desde cero.
 
@@ -267,8 +317,23 @@ La documentación generada fue revisada y modificada para garantizar su precisi�
 - La información disponible no permite establecer tendencias históricas ni analizar específicamente la Región Norte.
 - La agrupación mensual mediante `MONTH()` deberá revisarse si se incorporan datos de diferentes años.
 - No se dispone de información suficiente para determinar costos, márgenes o rentabilidad.
+- La tabla `ventas` de la base de datos SQL no dispone de un campo que identifique el canal de venta.
 - Los resultados de SQL y Power BI corresponden a conjuntos de datos diferentes.
 - Las recomendaciones comerciales requieren validaciones adicionales antes de su implementación.
+
+### Oportunidades de mejora del modelo SQL
+
+Se propone incorporar la dimensión canal de venta al modelo de datos para ampliar las posibilidades de análisis comercial.
+
+Esta incorporación permitiría evaluar:
+
+- Facturación por canal.
+- Volumen de ventas por canal.
+- Ticket promedio por canal.
+- Participación de cada canal en la facturación total.
+- Diferencias en el comportamiento de compra.
+
+La incorporación de esta dimensión requiere disponer de información de origen que permita identificar el canal correspondiente a cada venta.
 
 ## Próximos pasos
 
