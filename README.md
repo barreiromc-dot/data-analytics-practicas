@@ -72,9 +72,16 @@ Desarrollo de consultas para combinar información de distintas tablas y generar
 1. **Vista base del proyecto (`INNER JOIN`):** integración de ventas, clientes, productos y categorías, incorporando información geográfica y facturación por venta.
 2. **Clientes sin ventas (`LEFT JOIN`):** identificación de clientes registrados que todavía no realizaron compras.
 3. **Productos sin ventas (`LEFT JOIN`):** detección de artículos del catálogo sin movimientos comerciales.
-4. **Consolidado por períodos (`UNION ALL`):** comparación de la facturación entre dos períodos de marzo de 2024.
+4. **Consolidado por períodos (`UNION ALL`):** comparación de la facturación entre dos períodos de marzo de 2024, considerando su diferente duración.
+5. **Facturación por ciudad y categoría (`INNER JOIN` y `GROUP BY`):** análisis de la distribución geográfica de los ingresos y la concentración de la facturación por categoría de producto.
 
 Cada consulta incluye su propósito y un hallazgo que interpreta los resultados desde una perspectiva de negocio.
+
+El script incorpora buenas prácticas de nomenclatura, identificación explícita de la base de datos mediante `USE` y `GO`, utilización consistente del esquema `dbo` y validación de su ejecución completa.
+
+**Limitaciones y oportunidades de mejora:**
+
+La tabla de ventas no dispone de un campo que identifique el canal de venta. Se propone incorporar esta dimensión al modelo de datos para futuros análisis de facturación, volumen de ventas y ticket promedio por canal.
 
 **Archivo:** `RetailPro/m5_consultas_joins.sql`
 
@@ -85,13 +92,17 @@ Cada consulta incluye su propósito y un hallazgo que interpreta los resultados 
 A partir de los datos analizados correspondientes a marzo de 2024, se identificaron los siguientes resultados:
 
 - **10 ventas**, con una facturación total de **$6.444**.
-- **5 clientes registrados**, todos con compras realizadas.
+- **Ticket promedio por venta de $644,40**.
+- **5 clientes registrados**, todos con compras realizadas y un promedio de 2 compras por cliente.
 - **6 productos**, todos con ventas registradas.
 - Facturación de **$3.620** entre el 1 y el 10 de marzo.
 - Facturación de **$2.824** entre el 11 y el 31 de marzo.
 - El primer período concentró el **56,18% de la facturación total**.
+- Disminución del **62,85% en la facturación promedio diaria** entre ambos períodos.
+- Buenos Aires y Tucumán concentran el **73,56% de la facturación total**, con ingresos de $2.640 y $2.100 respectivamente.
+- Computación representa el **76,82% de la facturación total ($4.950)**, siendo la categoría de mayor aporte.
 
-Estos resultados permiten analizar el desempeño comercial, identificar oportunidades de mejora y establecer una base de información para futuros dashboards.
+Estos resultados permiten analizar el desempeño comercial, identificar patrones de comportamiento de compra, evaluar la concentración geográfica y por categoría de producto, identificar oportunidades de diversificación y establecer una base de información para futuros dashboards.
 
 ---
 
@@ -113,6 +124,8 @@ Estos resultados permiten analizar el desempeño comercial, identificar oportuni
 - `UNION ALL`.
 - Subconsultas y expresiones de tabla comunes (CTE).
 - Expresiones condicionales `CASE WHEN`.
+- Utilización de esquemas y buenas prácticas de nomenclatura.
+- Validación y ejecución de scripts SQL reutilizables.
 
 ---
 
@@ -140,6 +153,8 @@ Estos resultados permiten analizar el desempeño comercial, identificar oportuni
 ## Próximos pasos
 
 Continuar desarrollando el proyecto RetailPro, utilizando las consultas SQL y la información integrada como base para crear indicadores, visualizaciones y dashboards interactivos en **Power BI**.
+
+Profundizar el análisis del desempeño comercial mediante dimensiones temporales, geográficas y de producto, contemplando la incorporación de nuevas dimensiones que permitan ampliar el alcance del análisis.
 
 ---
 
