@@ -2,7 +2,7 @@
 
 Repositorio de prácticas y proyectos desarrollados durante mi formación en **Data Analytics en Coderhouse**.
 
-Los trabajos incluyen diseño de bases de datos relacionales, normalización, implementación de scripts SQL, consultas de análisis de negocio e integración de información de múltiples tablas.
+Los trabajos incluyen diseño de bases de datos relacionales, normalización, implementación de scripts SQL, consultas de análisis de negocio, integración de información de múltiples tablas y desarrollo de procesos ETL mediante Power Query y lenguaje M.
 
 ---
 
@@ -81,15 +81,60 @@ El script incorpora buenas prácticas de nomenclatura, identificación explícit
 
 **Limitaciones y oportunidades de mejora:**
 
-La tabla de ventas no dispone de un campo que identifique el canal de venta. Se propone incorporar esta dimensión al modelo de datos para futuros análisis de facturación, volumen de ventas y ticket promedio por canal.
+La tabla de ventas de la base de datos SQL no dispone de un campo que identifique el canal de venta. Se propone incorporar esta dimensión al modelo de datos para futuros análisis de facturación, volumen de ventas y ticket promedio por canal.
 
 **Archivo:** `RetailPro/m5_consultas_joins.sql`
 
 ---
 
+## Módulo 6 — Pipeline ETL con Power Query y M
+
+### TechStore — Extracción, transformación y carga de datos
+
+Desarrollo de un pipeline ETL reproducible mediante Power BI Desktop, Power Query y lenguaje M, utilizando como fuente un archivo Excel proporcionado por Coderhouse.
+
+**Procesos desarrollados:**
+
+- Extracción e importación de datos desde Excel.
+- Perfilado y evaluación de la calidad de los datos.
+- Identificación y tratamiento de valores nulos.
+- Eliminación de registros duplicados.
+- Validación y corrección de tipos de datos.
+- Recuperación de información faltante mediante datos de referencia.
+- Combinación de consultas mediante `LEFT OUTER JOIN`.
+- Documentación de las transformaciones en lenguaje M.
+- Actualización y validación de los resultados del pipeline.
+
+**Tablas resultantes:**
+
+| Tabla | Registros finales |
+|---|---:|
+| Dim_Clientes | 11 |
+| Dim_Productos | 12 |
+| Dim_Categorias | 4 |
+| Fact_Ventas | 50 |
+
+Se verificaron los tipos de datos monetarios y los descuentos, la conservación de las 50 ventas después de la combinación de consultas y la ausencia de errores en las columnas verificadas.
+
+La tabla `Fact_Ventas` incorpora información sobre el canal de venta, permitiendo ampliar el alcance de futuros análisis comerciales.
+
+**Limitaciones y oportunidades de mejora:**
+
+Se documentó la recuperación del precio faltante del producto SSD Externo 1TB (ID 109), utilizando como referencia el precio unitario de 130 observado en las transacciones del mismo producto.
+
+Se identificó el riesgo de aplicar este valor de manera generalizada a futuros registros con precios nulos. Como mejora, se propone implementar una recuperación de precios basada en el identificador del producto y su correspondencia temporal.
+
+**Archivos del proyecto:**
+
+- [Pipeline ETL — Power BI](./Modulo-6/Pipeline_ETL_Barreiro_Cecilia.pbix)
+- [Documentación original de la pre-entrega](./Modulo-6/Pipeline_ETL_Barreiro_Cecilia.pdf)
+- [Documentación técnica y validaciones](./Modulo-6/README.md)
+
+---
+
 ## Resultados principales de RetailPro
 
-A partir de los datos analizados correspondientes a marzo de 2024, se identificaron los siguientes resultados:
+A partir de los datos analizados mediante SQL correspondientes a marzo de 2024, se identificaron los siguientes resultados:
 
 - **10 ventas**, con una facturación total de **$6.444**.
 - **Ticket promedio por venta de $644,40**.
@@ -104,12 +149,18 @@ A partir de los datos analizados correspondientes a marzo de 2024, se identifica
 
 Estos resultados permiten analizar el desempeño comercial, identificar patrones de comportamiento de compra, evaluar la concentración geográfica y por categoría de producto, identificar oportunidades de diversificación y establecer una base de información para futuros dashboards.
 
+Los resultados corresponden al conjunto de datos utilizado en los módulos de SQL y son independientes del dataset utilizado en el pipeline ETL del Módulo 6.
+
 ---
 
 ## Herramientas utilizadas
 
 - Microsoft SQL Server
 - SQL Server Management Studio (SSMS)
+- Microsoft Power BI Desktop
+- Power Query
+- Lenguaje M
+- Microsoft Excel
 - GitHub
 
 ### Conocimientos SQL aplicados
@@ -127,6 +178,19 @@ Estos resultados permiten analizar el desempeño comercial, identificar patrones
 - Utilización de esquemas y buenas prácticas de nomenclatura.
 - Validación y ejecución de scripts SQL reutilizables.
 
+### Conocimientos de ETL y Power Query aplicados
+
+- Extracción, transformación y carga de datos.
+- Perfilado y control de calidad de datos.
+- Tratamiento de valores nulos y duplicados.
+- Conversión y validación de tipos de datos.
+- Configuración regional de campos de fecha.
+- Combinación y expansión de consultas.
+- Transformaciones mediante lenguaje M.
+- Documentación y trazabilidad de procesos.
+- Validación de registros y consistencia de datos.
+- Identificación de riesgos asociados a la imputación de valores.
+
 ---
 
 ## Organización del repositorio
@@ -141,6 +205,12 @@ Estos resultados permiten analizar el desempeño comercial, identificar patrones
 - `ventas_tech_db.sql`
 - `README.md`
 
+**Modulo-6/**
+
+- `Pipeline_ETL_Barreiro_Cecilia.pbix`
+- `Pipeline_ETL_Barreiro_Cecilia.pdf`
+- `README.md`
+
 **RetailPro/**
 
 - `ventas_tech_db.sql`
@@ -152,10 +222,17 @@ Estos resultados permiten analizar el desempeño comercial, identificar patrones
 
 ## Próximos pasos
 
-Continuar desarrollando el proyecto RetailPro, utilizando las consultas SQL y la información integrada como base para crear indicadores, visualizaciones y dashboards interactivos en **Power BI**.
+Continuar desarrollando el proyecto RetailPro mediante la integración, transformación y modelado de datos para crear indicadores, visualizaciones y dashboards interactivos en **Power BI**.
 
-Profundizar el análisis del desempeño comercial mediante dimensiones temporales, geográficas y de producto, contemplando la incorporación de nuevas dimensiones que permitan ampliar el alcance del análisis.
+- Desarrollo y validación del modelo de datos.
+- Definición de relaciones entre tablas de dimensiones y hechos.
+- Creación de medidas e indicadores de negocio mediante DAX.
+- Análisis de la evolución temporal de las ventas.
+- Análisis del desempeño por región, segmento, categoría y canal.
+- Diseño de dashboards orientados a la toma de decisiones.
 
 ---
 
 *Repositorio en desarrollo, actualizado progresivamente durante mi formación en Data Analytics en Coderhouse.*
+
+*Última actualización: 29/12/2026.*
